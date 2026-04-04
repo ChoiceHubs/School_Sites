@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHOICE ACADEMY SCHOOL </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+function sendToWhatsApp(event) {
+    event.preventDefault();
+
+    let student = document.getElementById("student").value;
+    let parent = document.getElementById("parent").value;
+    let phone = document.getElementById("phone").value;
+    let email = document.getElementById("email").value;
+    let classSelected = document.getElementById("class").value;
+    let info = document.getElementById("info").value;
+
+    let message = "New Admission Application:%0A"
+        + "Student Name: " + student + "%0A"
+        + "Parent Name: " + parent + "%0A"
+        + "Phone: " + phone + "%0A"
+        + "Email: " + email + "%0A"
+        + "Class: " + classSelected + "%0A"
+        + "Info: " + info;
+
+    let whatsappNumber = "233240000000"; // CHANGE THIS
+
+    let url = "https://wa.me/" + whatsappNumber + "?text=" + message;
+
+    window.open(url, "_blank");
+}
+</script>
+
+<header class="header">
+    <div class="header-container">
+        <img src="logo.png" alt="School Logo" class="logo">
+        <div class="header-text">
+            <h1>Choice Academy School </h1>
+            <p>Quality Education for a Better Tomorrow</p>
+        </div>
+    </div>
+</header>
+
+<nav class="navbar">
+    <a href="#">Home</a>
+    <a href="#about">About</a>
+    <a href="#admissions">Admissions</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="hero">
+    <div class="hero-content">
+        <h1>Choice Academy School </h1>
+        <p>Building a brighter future for every child</p>
+        <a href="#admissions" class="hero-btn">Apply Now</a>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section" id="about">
+    <h2>About Us</h2>
+    <p>We provide quality education for children to grow academically and morally.</p>
+</div>
+
+<!-- ADMISSIONS (FORM) -->
+<div class="section" id="admissions">
+    <h2>Admission Form</h2>
+<form onsubmit="sendToWhatsApp(event)">
+    <input type="text" id="student" placeholder="Student Name" required>
+    <input type="text" id="parent" placeholder="Parent Name" required>
+    <input type="tel" id="phone" placeholder="Phone Number" required>
+    <input type="email" id="email" placeholder="Email Address">
+
+    <select id="class" required>
+        <option value="">Select Class</option>
+        <option>Basic 1</option>
+        <option>Basic 2</option>
+        <option>Basic 3</option>
+        <option>Basic 4</option>
+        <option>Basic 5</option>
+        <option>Basic 6</option>
+    </select>
+
+    <textarea id="info" placeholder="Additional Information"></textarea>
+
+    <button type="submit">Submit Application</button>
+</form>
+    
+</div>
+
+<!-- GALLERY -->
+<div class="section gallery" id="gallery">
+    <h2>Gallery</h2>
+    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754">
+    <img src="https://images.unsplash.com/photo-1584697964403-64f5b85c7c16">
+    <img src="https://images.unsplash.com/photo-1600195077074-7c815f540a3d">
+</div>
+
+<!-- CONTACT -->
+<div class="section" id="contact">
+    <h2>Contact Us</h2>
+    <p>Phone: 024 000 0000</p>
+    <p>Email: school@email.com</p>
+</div>
+
+<footer>
+    <p>© 2026 Choice Acadey School </p>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/233240000000" target="_blank" class="whatsapp">
+    Chat with us
+</a>
+
+</body>
+</html>
